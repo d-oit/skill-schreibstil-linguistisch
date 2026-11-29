@@ -3,7 +3,7 @@ name: skill-schreibstil-linguistisch
 description: "Analysiere eigenen Schreibstil aus Korpus zu belegtem Stilprofil. Use when 'analysiere meinen Schreibstil', 'Stilprofil', 'in meinem Stil'."
 license: CC-BY-4.0
 metadata:
-  version: 1.2.0
+  version: 1.3.0
   author: d-oit <d-oit@users.noreply.github.com>
   tags:
     - schreiben
@@ -92,6 +92,31 @@ Möglicherweise KI-gestützte oder in der Entstehung unklare Texte dürfen vorha
 
 Für die Prüfung eines neuen oder geänderten Profils `references/pruefpass.md` vollständig lesen und mit unbekannten Textmustern außerhalb des Korpus testen.
 
+## Acceptance Criteria (Abnahmekriterien)
+
+Ein Auftrag gilt nur dann als erfüllt, wenn alle Punkte des jeweiligen Modus zutreffen:
+
+**Analysemodus**
+
+- [ ] Alle vier Dateien liegen vor: `korpus-index.md`, `stilprofil.md`, `register.md`, `pruefpass.md`.
+- [ ] Jede harte Regel nennt Funktion, mindestens zwei wörtliche Belege, Geltungsgrenze, Dosierung und mindestens ein Gegenbeispiel.
+- [ ] Jeder wörtliche Beleg ist per Volltextsuche im bereinigten Korpus auffindbar (keine Paraphrasen, keine erfundenen Zitate).
+- [ ] Register sind getrennt dokumentiert; kein Mittelwert über ungleiche Textsorten.
+- [ ] Unsichere Herkunft und Registerlücken sind explizit benannt.
+
+**Schreibmodus**
+
+- [ ] Ausgabe ist ausschließlich der fertige Text (kein Metakommentar), sofern keine Erläuterung verlangt wurde.
+- [ ] Keine neuen Tatsachen gegenüber dem Auftrag; Zitate wörtlich unverändert.
+- [ ] Jede verwendete Konstruktion entspricht Dosierung und Register aus `stilprofil.md`/`register.md`.
+- [ ] Der Entwurf ist Satz für Satz gegen `pruefpass.md` geprüft.
+
+**Profilaktualisierung**
+
+- [ ] Neue harte Regeln sind durch mehrere sicher manuelle bzw. abgenommene Belege gestützt.
+- [ ] Einzelbelege erscheinen nur als Beobachtung, nicht als Regel.
+- [ ] `references/pruefpass.md` wurde gelesen und das Profil mit korpusfremden Mustern getestet.
+
 ## Examples (Beispiele)
 
 **Beispiel 1 – Analyse**: Auftrag „Analysiere meinen Stil anhand von `korpus/`". Ausgabe: Antwort mit Registerüberblick plus vier Dateien (`korpus-index.md`, `stilprofil.md`, `register.md`, `pruefpass.md`); jede Regel im Profil mit Funktion, wörtlichen Belegen, Geltung, Dosierung und Gegenbeispielen.
@@ -120,3 +145,4 @@ Für die Prüfung eines neuen oder geänderten Profils `references/pruefpass.md`
 
 - `evals/evals.json` enthält wiederholbare Testfälle (Analyse, Schreibmodus, Profilaktualisierung) mit klaren Assertions.
 - Externe Prüfung: `npx -y -p agent-skill-manager@2.15.0 asm eval .` und `skillevaluator validate .` (NVIDIA SkillEvaluator).
+- Bewusste Abweichungen (README → Evaluierung): Root-Dokumente für GitHub behalten, `metadata.*`-Frontmatter zugunsten von `asm`, Standalone-Repo statt Monorepo-Layout.

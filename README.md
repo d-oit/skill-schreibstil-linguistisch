@@ -2,7 +2,9 @@
 
 Linguistische Schreibstil-Analyse für AI-Agents: aus eigenem Korpus ein belegtes, registergetrenntes Stilprofil erstellen und neue Texte im eigenen Stil schreiben.
 
-> Frontmatter-getriggert — lade diesen Skill bei „analysiere meinen Schreibstil", „erstelle ein Stilprofil", „schreib in meinem Stil" / „überarbeite im Stil meiner Texte".
+> Frontmatter-getriggert — lade diesen Skill bei „analysiere meinen Schreibstil", „Stilprofil", „in meinem Stil". `Use when 'analysiere meinen Schreibstil', 'Stilprofil', 'in meinem Stil'.`
+
+**Version 1.3.0** · Validiert: `asm eval` **93/100 PASS** · `skillevaluator` Tier-1 **10/11** (Security nur `incomplete`, fehlendes Extra — kein Inhaltsfehler).
 
 ## Was der Skill tut
 
@@ -15,12 +17,12 @@ Jede Regel enthält Funktion, wörtliche Belege (per Volltextsuche verifizierbar
 ## Installation
 
 ```bash
-npx skills add d-oit/skill-schreibstil-linguistisch --skill schreibstil-linguistisch --yes
+npx skills add d-oit/skill-schreibstil-linguistisch --yes
 ```
 
 oder als Git-Submodule / Copy: `SKILL.md` + `references/` + `agents/` ins Projekt übernehmen.
 
-Keine API-Schlüssel, keine externen Dienste nötig.
+Keine API-Schlüssel, keine externen Dienste nötig. Funktioniert u. a. mit der freien [opencode CLI](https://opencode.ai) (getestet: `opencode run --model opencode/nemotron-3.5-lightning-free`).
 
 ## Dateilayout
 
@@ -40,6 +42,8 @@ evals/files/korpus/       Beispielkorpus (E-Mail, Newsletter, KI-Entwurf als Neg
 3. Schreibaufträge: passendes Register wählen, Positivkonstruktionen dosiert verwenden, Prüfpass einhalten.
 4. Profilpflege: Einzelkorrekturen als Beobachtung, erst wiederholte Belege als Regel.
 
+Abnahmekriterien pro Modus stehen in `SKILL.md` unter `## Acceptance Criteria`.
+
 ## Evaluierung
 
 ```bash
@@ -47,6 +51,12 @@ npx -y -p agent-skill-manager@2.15.0 asm eval .
 skillevaluator validate .
 python3 evals/grader.py  # braucht HARBOR_ATIF_PATH / HARBOR_ENTRY_JSON (Tier-3)
 ```
+
+Bewusste Abweichungen von Validator-Empfehlungen (dokumentiert, kein Fehler):
+
+- `README.md`/`CHANGELOG.md`/`LICENSE` bleiben im Repo-Root (GitHub-Best-Practice), obwohl `SKILL.md` damit nicht das einzige Root-Dokument ist.
+- Version/Autor/Tags stehen unter `metadata.*` (SKILL_SPEC) statt als Top-Level-Keys — `asm eval` verlangt das so; die `QUALITY`-Warnung (`version` fehlt top-level) ist ein Widerspruch zwischen beiden Validatoren und wird zugunsten von `asm` entschieden.
+- Standalone-Repo statt `skills/<name>/`-Monorepo-Layout (`folder_hierarchy`-Hinweis trifft auf Publish-Repos nicht zu).
 
 ## Lizenz
 

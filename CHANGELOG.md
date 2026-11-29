@@ -22,3 +22,14 @@ Alle nennenswerten Änderungen nach [Keep a Changelog](https://keepachangelog.co
 
 - `name` an Repo angeglichen (`skill-schreibstil-linguistisch`); `metadata.version`/`metadata.author`/`metadata.tags` nach SKILL_SPEC; Description imperativ + `Use when` (asm 62 -> 93/100 PASS, skillevaluator Tier-1 10/11, Security nur `incomplete` wegen fehlendem Extra).
 - `reports/` aus Repo entfernt und ignoriert (Validator-Artefakt).
+
+## [1.3.0] - 2026-11-29
+
+### Added
+
+- `## Acceptance Criteria` in `SKILL.md`: prüfbare Abnahmekriterien je Modus (Analyse/Schreiben/Update), u. a. Volltextsuch-Pflicht für Belege.
+- README: Version + Validierungsstatus, korrigiertes Install-Kommando, Doku der bewussten Validator-Abweichungen.
+
+### Fixed
+
+- Install-Anleitung zeigte falschen `--skill`-Wert; verifiziert: `npx skills add d-oit/skill-schreibstil-linguistisch --yes`.
