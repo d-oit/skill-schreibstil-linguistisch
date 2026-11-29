@@ -15,3 +15,10 @@ Alle nennenswerten Änderungen nach [Keep a Changelog](https://keepachangelog.co
 ## [1.0.0] - 2026-08-25
 
 - Initialer Skill: Analyse-/Schreib-/Update-Modus, 4 Referenzen, Register-Vorlage, Prüfpass, 3 Evals + Custom Grader.
+
+## [1.2.0] - 2026-11-29
+
+### Fixed
+
+- `name` an Repo angeglichen (`skill-schreibstil-linguistisch`); `metadata.version`/`metadata.author`/`metadata.tags` nach SKILL_SPEC; Description imperativ + `Use when` (asm 62 -> 93/100 PASS, skillevaluator Tier-1 10/11, Security nur `incomplete` wegen fehlendem Extra).
+- `reports/` aus Repo entfernt und ignoriert (Validator-Artefakt).

@@ -1,15 +1,16 @@
 ---
-name: schreibstil-linguistisch
-description: "Analysiert eigenen Schreibstil aus Korpus zu belegtem Stilprofil. Nutze bei 'analysiere meinen Schreibstil', 'Stilprofil', 'in meinem Stil'."
-version: 1.1.0
+name: skill-schreibstil-linguistisch
+description: "Analysiere eigenen Schreibstil aus Korpus zu belegtem Stilprofil. Use when 'analysiere meinen Schreibstil', 'Stilprofil', 'in meinem Stil'."
 license: CC-BY-4.0
-author: d-oit <d-oit@users.noreply.github.com>
-tags:
-  - schreiben
-  - stil
-  - linguistik
-  - textproduktion
-  - korrektur
+metadata:
+  version: 1.2.0
+  author: d-oit <d-oit@users.noreply.github.com>
+  tags:
+    - schreiben
+    - stil
+    - linguistik
+    - textproduktion
+    - korrektur
 ---
 
 # Schreibstil linguistisch analysieren und anwenden
