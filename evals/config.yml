@@ -1,0 +1,15 @@
+schema_version: 1
+harbor:
+  task_source: evals_json
+  n_attempts: 1
+  pass_threshold: 0.6
+  stop_on_pass: false
+grading:
+  mode: custom_only
+# Nach jedem Tier-3-Lauf (auch bei Abbruch) alle Daytona-Sandboxen löschen:
+# DAYTONA_API_KEY=... python3 scripts/cleanup-daytona.py
+# Harbor räumt Sandboxen nur bei sauberem Beenden auf; timeouts hinterlassen laufende Instanzen.
+# Offizieller Daytona-Skill (installiert, .agents/skills/daytona):
+#   - Lifecycle: sandbox.stop() -> sandbox.start() / sandbox.delete()
+#   - Netzwerk-Whitelist Tier 1/2: NVIDIA Build (integrate.api.nvidia.com) NICHT gelistet -> Tier-3-Eval mit nv_build in Daytona-Sandbox blockiert
+#   - GitHub-Issue für Whitelist-Erweiterung: github.com/daytonaio/sandbox-network-whitelist

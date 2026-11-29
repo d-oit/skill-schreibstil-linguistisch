@@ -1,0 +1,53 @@
+# skill-schreibstil-linguistisch
+
+Linguistische Schreibstil-Analyse für AI-Agents: aus eigenem Korpus ein belegtes, registergetrenntes Stilprofil erstellen und neue Texte im eigenen Stil schreiben.
+
+> Frontmatter-getriggert — lade diesen Skill bei „analysiere meinen Schreibstil", „erstelle ein Stilprofil", „schreib in meinem Stil" / „überarbeite im Stil meiner Texte".
+
+## Was der Skill tut
+
+- **Analysieren:** bereinigten Korpus nach Herkunftsklassen trennen (manuell / redigiert / KI / fremd), Register trennen, Konstruktionen von Wortbildung bis Informationsstruktur belegen.
+- **Schreiben:** neue Inhalte mit dokumentierter Dosierung im passenden Register formulieren, Satz für Satz gegen den Prüfpass kontrollieren.
+- **Aktualisieren:** neue harte Regeln nur bei mehreren sicher manuellen Belegen; Einzelbelege als Beobachtung.
+
+Jede Regel enthält Funktion, wörtliche Belege (per Volltextsuche verifizierbar), Geltungsgrenze, Dosierung und Gegenbeispiele. Eine reine Verbotsliste ersetzt niemals das Positivprofil.
+
+## Installation
+
+```bash
+npx skills add d-oit/skill-schreibstil-linguistisch --skill schreibstil-linguistisch --yes
+```
+
+oder als Git-Submodule / Copy: `SKILL.md` + `references/` + `agents/` ins Projekt übernehmen.
+
+Keine API-Schlüssel, keine externen Dienste nötig.
+
+## Dateilayout
+
+```
+SKILL.md                  Hauptanleitung (Analyse-, Schreib-, Update-Modus)
+references/               Progressive Disclosure: Korpus-Vorbereitung, Analyse-Methodik, Stilprofil-/Register-Vorlagen, Prüfpass
+agents/openai.yaml        Agent-Anbindung (Display-Name, Default-Prompt)
+evals/evals.json          3 wiederholbare Testfälle (Analyse, Schreiben, Update)
+evals/grader.py           Custom Grader (stdlib only, ATIF + Markdown-Artefakte)
+evals/files/korpus/       Beispielkorpus (E-Mail, Newsletter, KI-Entwurf als Negativbeispiel)
+```
+
+## Verwendung
+
+1. Korpustexte mit Herkunft (manuell / redigiert / KI / fremd) bereitstellen.
+2. Agent: `references/` in vorgegebener Reihenfolge lesen, dann `korpus-index.md`, `stilprofil.md`, `register.md`, `pruefpass.md` erzeugen.
+3. Schreibaufträge: passendes Register wählen, Positivkonstruktionen dosiert verwenden, Prüfpass einhalten.
+4. Profilpflege: Einzelkorrekturen als Beobachtung, erst wiederholte Belege als Regel.
+
+## Evaluierung
+
+```bash
+npx -y -p agent-skill-manager@2.15.0 asm eval .
+skillevaluator validate .
+python3 evals/grader.py  # braucht HARBOR_ATIF_PATH / HARBOR_ENTRY_JSON (Tier-3)
+```
+
+## Lizenz
+
+CC-BY-4.0 — siehe `LICENSE`.

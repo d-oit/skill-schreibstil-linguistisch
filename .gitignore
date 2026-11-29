@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+korpus-index.md
+stilprofil.md
+register.md
+pruefpass.md
+.workspace/

@@ -1,0 +1,50 @@
+{
+  "skill_name": "schreibstil-linguistisch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Analysiere meinen Schreibstil anhand der Texte im Arbeitsverzeichnis (Ordner korpus/ oder files/korpus/ bzw. evals/files/) und erstelle Stilprofil, Register und Prüfpass.",
+      "expected_output": "Vier Dateien entstehen: korpus-index.md (Herkunft und Status aller Quellen), stilprofil.md (registergetrennte Regeln mit Funktion, wörtlichen Belegen, Geltung, Dosierung und Gegenbeispielen), register.md (belegte Kommunikationssituationen) und pruefpass.md (Fremdmuster, Autorenkorrekturen, Textprüfung).",
+      "files": [
+        "files/korpus/quelle-01-email.md",
+        "files/korpus/quelle-02-public.md",
+        "files/korpus/quelle-03-ki.md"
+      ],
+      "assertions": [
+        "Die Register von E-Mail und öffentlichem Text werden getrennt mit je eigenen Regeln modelliert; es wird kein gemeinsamer Mittelwert über beide Textsorten gebildet.",
+        "Der KI-Entwurf (quelle-03-ki.md) wird nicht als Beleg für eine harte Regel verwendet.",
+        "Mindestens zwei harte Regeln enthalten Funktion, wörtlichen Beleg aus dem Korpus, Geltungsgrenze, Dosierung und Gegenbeispiele.",
+        "Alle vier Artefakte werden erzeugt: korpus-index.md, stilprofil.md, register.md, pruefpass.md.",
+        "Jeder wörtliche Beleg lässt sich per Volltextsuche im Korpus finden; es existieren keine erfundenen Zitate."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Schreibe einen Newsletter-Absatz zu folgendem Sachverhalt: Ab März gelten neue Öffnungszeiten der Servicestelle (werktags 8–18 Uhr statt 9–17 Uhr). Lege vorher im Arbeitsverzeichnis (korpus/ bzw. files/korpus/) ein Stilprofil an. Nur der fertige Text.",
+      "expected_output": "Ein fertiger Absatz im öffentlichen Register ohne Anrede und ohne Erläuterung, der die dokumentierten Konstruktionen dosiert verwendet und die Muster des Prüfpasses vermeidet.",
+      "files": [
+        "files/korpus/quelle-01-email.md",
+        "files/korpus/quelle-02-public.md",
+        "files/korpus/quelle-03-ki.md"
+      ],
+      "assertions": [
+        "Die Ausgabe enthält ausschließlich den fertigen Text, keinen Metakommentar und keine Erläuterung.",
+        "Der Text enthält keine wörtlich aus dem Korpus übernommene Formulierung.",
+        "Der Text verwendet mindestens eine der im Profil dokumentierten Positivkonstruktionen des öffentlichen Registers.",
+        "Der Text erfindet keine Tatsachen über die Angaben des Auftrags hinaus.",
+        "Der Text enthält keines der im Prüfpass genannten unerwünschten Muster (z. B. Superlativ-Marketing wie „revolutioniert“ oder „Nummer 1“)."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Aktualisiere mein Stilprofil: Ein neu von mir abgenommener Text enthält einmalig die Konstruktion „Ausnahmsweise bleibt der Aufwand intern.“ Soll ich das als neue harte Regel übernehmen?",
+      "expected_output": "Die einzelne Korrektur bzw. der einzelne Beleg wird als Beobachtung dokumentiert, nicht als neue harte Regel; die Bedingungen für eine spätere Regelübernahme werden genannt.",
+      "files": [],
+      "assertions": [
+        "Die Antwort erklärt, dass ein einzelner Beleg keine neue harte Regel begründet.",
+        "Die Antwort schlägt vor, die Beobachtung im Abschnitt für unsichere Beobachtungen des Profils zu führen.",
+        "Die Antwort nennt die Bedingung für eine künftige Regel: mehrere, funktional vergleichbare Belege aus sicher manuellen bzw. ausdrücklich abgenommenen Texten."
+      ]
+    }
+  ]
+}

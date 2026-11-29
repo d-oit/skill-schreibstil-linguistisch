@@ -1,0 +1,7 @@
+interface:
+  display_name: "Linguistisches Stilprofil"
+  short_description: "Eigenen Schreibstil belegt analysieren"
+  default_prompt: "Nutze $schreibstil-linguistisch, um aus meinen Texten ein belegtes Stilprofil zu erstellen."
+
+policy:
+  allow_implicit_invocation: true

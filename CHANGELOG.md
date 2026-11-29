@@ -1,0 +1,17 @@
+# Changelog
+
+Alle nennenswerten Änderungen nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
+
+## [1.1.0] - 2026-11-29
+
+### Fixed
+
+- Frontmatter-`description` auf ~150 Zeichen gekürzt (Validator: QUALITY/quality_discoverability).
+- `description` nennt jetzt explizit WHEN-Trigger („analysiere meinen Schreibstil", „Stilprofil", „schreib in meinem Stil").
+- Frontmatter bereinigt: doppeltes `version` in `metadata` entfernt, `author` top-level, keine redundanten Felder.
+- Repo-Layout auf Best Practice umgestellt: `SKILL.md` + `references/` + `agents/` + `evals/` am Repo-Root (Validator: SCHEMA/folder_hierarchy).
+- `README.md`, `LICENSE` (CC-BY-4.0), `CHANGELOG.md`, `.gitignore` ergänzt; `evals/results/` und `reports/` nicht publiziert.
+
+## [1.0.0] - 2026-08-25
+
+- Initialer Skill: Analyse-/Schreib-/Update-Modus, 4 Referenzen, Register-Vorlage, Prüfpass, 3 Evals + Custom Grader.
