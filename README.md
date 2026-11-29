@@ -4,7 +4,7 @@ Linguistische Schreibstil-Analyse für AI-Agents: aus eigenem Korpus ein belegte
 
 > Frontmatter-getriggert — lade diesen Skill bei „analysiere meinen Schreibstil", „Stilprofil", „in meinem Stil". `Use when 'analysiere meinen Schreibstil', 'Stilprofil', 'in meinem Stil'.`
 
-**Version 1.3.0** · Validiert: `asm eval` **93/100 PASS** · `skillevaluator` Tier-1 **10/11** (Security nur `incomplete`, fehlendes Extra — kein Inhaltsfehler).
+**Version 1.3.1** · Validiert: `asm eval` **93/100 PASS** · `skillevaluator` Tier-1 **10/11** (Security nur `incomplete`, fehlendes Extra — kein Inhaltsfehler).
 
 ## Was der Skill tut
 

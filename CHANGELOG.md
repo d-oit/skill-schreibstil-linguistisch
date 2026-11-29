@@ -33,3 +33,9 @@ Alle nennenswerten Änderungen nach [Keep a Changelog](https://keepachangelog.co
 ### Fixed
 
 - Install-Anleitung zeigte falschen `--skill`-Wert; verifiziert: `npx skills add d-oit/skill-schreibstil-linguistisch --yes`.
+
+## [1.3.1] - 2026-11-29
+
+### Added
+
+- Zweiter unabhängiger Korpustext je Register (`quelle-04-email.md`, `quelle-05-public.md`, funktional vergleichbar zu Quelle 01/02): Damit sind erstmals harte Regeln nach Skill-Kriterien möglich (vorher nur Beobachtungen).

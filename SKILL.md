@@ -3,7 +3,7 @@ name: skill-schreibstil-linguistisch
 description: "Analysiere eigenen Schreibstil aus Korpus zu belegtem Stilprofil. Use when 'analysiere meinen Schreibstil', 'Stilprofil', 'in meinem Stil'."
 license: CC-BY-4.0
 metadata:
-  version: 1.3.0
+  version: 1.3.1
   author: d-oit <d-oit@users.noreply.github.com>
   tags:
     - schreiben
