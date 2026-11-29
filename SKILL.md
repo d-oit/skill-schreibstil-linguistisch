@@ -1,6 +1,6 @@
 ---
 name: schreibstil-linguistisch
-description: "Analysiert deutschen Schreibstil aus eigenem Korpus zu belegtem Stilprofil. Nutze bei 'analysiere meinen Schreibstil', 'Stilprofil', 'schreib in meinem Stil'."
+description: "Analysiert eigenen Schreibstil aus Korpus zu belegtem Stilprofil. Nutze bei 'analysiere meinen Schreibstil', 'Stilprofil', 'in meinem Stil'."
 version: 1.1.0
 license: CC-BY-4.0
 author: d-oit <d-oit@users.noreply.github.com>
