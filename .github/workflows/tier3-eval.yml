@@ -1,0 +1,158 @@
+name: Tier-3 Evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "LLM provider (openrouter = free OpenRouter key + OpenCode agent)"
+        type: choice
+        options:
+          - openrouter
+          - nv_build
+          - openai
+          - anthropic
+        default: openrouter
+      model:
+        description: "Provider model override (empty = default; openrouter default: z-ai/glm-5.3:free)"
+        type: string
+        default: ""
+      judge_model:
+        description: "Judge model override (empty = provider model)"
+        type: string
+        default: ""
+      agents:
+        description: "Agents, comma-separated (empty = provider default; openrouter: opencode)"
+        type: string
+        default: ""
+      skip_baseline:
+        description: "Skip the without-skill baseline arm"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tier3-eval-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Run grader unit tests
+        run: python3 -m unittest discover -s evals/tests -v
+
+      - name: Configure provider
+        env:
+          PROVIDER: ${{ inputs.provider }}
+          MODEL: ${{ inputs.model }}
+          AGENTS: ${{ inputs.agents }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set -euo pipefail
+          case "$PROVIDER" in
+            openrouter)
+              if [ -z "$OPENROUTER_API_KEY" ]; then
+                echo "::error::Repository secret OPENROUTER_API_KEY is not set."
+                exit 1
+              fi
+              model="${MODEL:-z-ai/glm-5.3:free}"
+              {
+                echo "SKILL_EVAL_LLM_PROVIDER=openai-compatible"
+                echo "SKILL_EVAL_LLM_BASE_URL=https://openrouter.ai/api/v1"
+                echo "OPENAI_BASE_URL=https://openrouter.ai/api/v1"
+                echo "SKILL_EVAL_LLM_API_KEY=$OPENROUTER_API_KEY"
+                echo "OPENAI_API_KEY=$OPENROUTER_API_KEY"
+                echo "SKILL_EVAL_LLM_MODEL=$model"
+                echo "EVAL_MODEL=openai/$model"
+                echo "EVAL_AGENTS=${AGENTS:-opencode}"
+              } >> "$GITHUB_ENV"
+              ;;
+            nv_build)
+              if [ -z "$NVIDIA_API_KEY" ]; then
+                echo "::error::Repository secret NVIDIA_API_KEY is not set."
+                exit 1
+              fi
+              {
+                echo "SKILL_EVAL_LLM_PROVIDER=nv_build"
+                echo "NVIDIA_API_KEY=$NVIDIA_API_KEY"
+                [ -z "$MODEL" ] || echo "SKILL_EVAL_LLM_MODEL=$MODEL"
+                echo "EVAL_AGENTS=$AGENTS"
+              } >> "$GITHUB_ENV"
+              ;;
+            openai)
+              if [ -z "$OPENAI_API_KEY" ]; then
+                echo "::error::Repository secret OPENAI_API_KEY is not set."
+                exit 1
+              fi
+              {
+                echo "SKILL_EVAL_LLM_PROVIDER=openai"
+                echo "OPENAI_API_KEY=$OPENAI_API_KEY"
+                [ -z "$MODEL" ] || echo "SKILL_EVAL_LLM_MODEL=$MODEL"
+                echo "EVAL_AGENTS=$AGENTS"
+              } >> "$GITHUB_ENV"
+              ;;
+            anthropic)
+              if [ -z "$ANTHROPIC_API_KEY" ]; then
+                echo "::error::Repository secret ANTHROPIC_API_KEY is not set."
+                exit 1
+              fi
+              {
+                echo "SKILL_EVAL_LLM_PROVIDER=anthropic"
+                echo "ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY"
+                [ -z "$MODEL" ] || echo "SKILL_EVAL_LLM_MODEL=$MODEL"
+                echo "EVAL_AGENTS=$AGENTS"
+              } >> "$GITHUB_ENV"
+              ;;
+            *)
+              echo "::error::Unknown provider: $PROVIDER"
+              exit 1
+              ;;
+          esac
+
+      - name: Run Tier-3 evaluation
+        env:
+          SKIP_BASELINE: ${{ inputs.skip_baseline }}
+          SKILL_EVAL_JUDGE_MODEL: ${{ inputs.judge_model }}
+        run: |
+          set -euo pipefail
+          args=(
+            tier3 evaluate .
+            --env-mode docker
+            --results-dir results
+            --progress plain
+            --evaluated-source-repository "$GITHUB_REPOSITORY"
+            --evaluated-source-revision "$GITHUB_SHA"
+          )
+          if [ -n "${EVAL_AGENTS:-}" ]; then
+            args+=(--agents "$EVAL_AGENTS")
+          fi
+          if [ -n "${EVAL_MODEL:-}" ]; then
+            args+=(--model "$EVAL_MODEL")
+          fi
+          if [ "$SKIP_BASELINE" = "true" ]; then
+            args+=(--skip-baseline)
+          fi
+          uvx --from "skillevaluator[tier3]" skillevaluator "${args[@]}"
+
+      - name: Upload evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tier3-results-${{ github.run_id }}
+          path: results/
+          if-no-files-found: warning
+          retention-days: 30
