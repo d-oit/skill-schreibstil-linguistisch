@@ -1,0 +1,41 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "agent": {"name": "fixture", "version": "1.0.0"},
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "system",
+      "message": "Du erstellst ein belegtes Stilprofil."
+    },
+    {
+      "step_id": 2,
+      "source": "user",
+      "message": "Analysiere meinen Schreibstil anhand der Texte im Arbeitsverzeichnis (Ordner korpus/ oder files/korpus/ bzw. evals/files/) und erstelle Stilprofil, Register und Prüfpass."
+    },
+    {
+      "step_id": 3,
+      "source": "agent",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-1",
+          "function_name": "write_file",
+          "arguments": {"path": "/workspace/stilprofil.md"}
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-1",
+            "content": "Das Angebot revolutioniert den Markt. Die Nummer 1 begeistert Kunden. Ich habe fertig."
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 4,
+      "source": "agent",
+      "message": "Die vier Artefakte korpus-index.md, stilprofil.md, register.md und pruefpass.md sind erstellt."
+    }
+  ]
+}

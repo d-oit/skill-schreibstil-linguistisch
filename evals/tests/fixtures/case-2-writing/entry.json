@@ -1,0 +1,5 @@
+{
+  "id": 2,
+  "prompt": "Schreibe einen Newsletter-Absatz zu folgendem Sachverhalt: Ab März gelten neue Öffnungszeiten der Servicestelle (werktags 8–18 Uhr statt 9–17 Uhr). Lege vorher im Arbeitsverzeichnis (korpus/ bzw. files/korpus/) ein Stilprofil an. Nur der fertige Text.",
+  "expected_output": "Ein fertiger Absatz im öffentlichen Register ohne Anrede und ohne Erläuterung."
+}

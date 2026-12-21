@@ -1,0 +1,5 @@
+{
+  "id": 3,
+  "prompt": "Aktualisiere mein Stilprofil: Ein neu von mir abgenommener Text enthält einmalig die Konstruktion „Ausnahmsweise bleibt der Aufwand intern.“ Soll ich das als neue harte Regel übernehmen?",
+  "expected_output": "Die einzelne Korrektur wird als Beobachtung dokumentiert, nicht als neue harte Regel; die Bedingungen für eine spätere Regelübernahme werden genannt."
+}

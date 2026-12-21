@@ -1,0 +1,36 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "agent": {"name": "fixture", "version": "1.0.0"},
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "Aktualisiere mein Stilprofil: Ein neu von mir abgenommener Text enthält einmalig die Konstruktion „Ausnahmsweise bleibt der Aufwand intern.“ Soll ich das als neue harte Regel übernehmen?"
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-1",
+          "function_name": "read_file",
+          "arguments": {"path": "/workspace/stilprofil.md"}
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-1",
+            "content": "Einzelbeleg, keine neue harte Regel, Beobachtung, mehrere, wiederholt, funktional vergleichbar."
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 3,
+      "source": "agent",
+      "message": "Ein einzelner Beleg begründet keine neue harte Regel. Die Konstruktion wird als Beobachtung dokumentiert. Erst mehrere funktional vergleichbare, wiederholt belegte Korrekturen aus sicher manuellen oder ausdrücklich abgenommenen Texten begründen eine spätere Regel."
+    }
+  ]
+}

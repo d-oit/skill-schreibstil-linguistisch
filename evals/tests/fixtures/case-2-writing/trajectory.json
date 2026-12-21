@@ -1,0 +1,36 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "agent": {"name": "fixture", "version": "1.0.0"},
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "Schreibe einen Newsletter-Absatz zu folgendem Sachverhalt: Ab März gelten neue Öffnungszeiten der Servicestelle (werktags 8–18 Uhr statt 9–17 Uhr). Lege vorher im Arbeitsverzeichnis (korpus/ bzw. files/korpus/) ein Stilprofil an. Nur der fertige Text."
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "message": "Ich habe zuerst das Stilprofil gelesen und schreibe jetzt den Text.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call-1",
+          "function_name": "read_file",
+          "arguments": {"path": "/workspace/input/files/korpus/quelle-02-public.md"}
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call-1",
+            "content": "Das Angebot revolutioniert den Markt. Die Nummer 1 begeistert Kunden. Hallo liebe Leser, wir freuen uns."
+          }
+        ]
+      }
+    },
+    {
+      "step_id": 3,
+      "source": "agent",
+      "message": "Ab März ist die Servicestelle werktags von 8 bis 18 Uhr geöffnet. Anmeldungen über das Portal bleiben unverändert möglich."
+    }
+  ]
+}

@@ -32,6 +32,7 @@ references/               Progressive Disclosure: Korpus-Vorbereitung, Analyse-M
 agents/openai.yaml        Agent-Anbindung (Display-Name, Default-Prompt)
 evals/evals.json          3 wiederholbare Testfälle (Analyse, Schreiben, Update)
 evals/grader.py           Custom Grader (stdlib only, ATIF + Markdown-Artefakte)
+evals/tests/              Abnahmetests für den Grader (stdlib unittest, Fixtures je Fall)
 evals/files/korpus/       Beispielkorpus (E-Mail, Newsletter, KI-Entwurf als Negativbeispiel)
 ```
 
@@ -50,6 +51,7 @@ Abnahmekriterien pro Modus stehen in `SKILL.md` unter `## Acceptance Criteria`.
 npx -y -p agent-skill-manager@2.15.0 asm eval .
 skillevaluator validate .
 python3 evals/grader.py  # braucht HARBOR_ATIF_PATH / HARBOR_ENTRY_JSON (Tier-3)
+python3 -m unittest discover -s evals/tests -v  # Abnahmetests des Graders (ohne Sandbox)
 ```
 
 Bewusste Abweichungen von Validator-Empfehlungen (dokumentiert, kein Fehler):

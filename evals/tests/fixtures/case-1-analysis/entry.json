@@ -1,0 +1,5 @@
+{
+  "id": 1,
+  "prompt": "Analysiere meinen Schreibstil anhand der Texte im Arbeitsverzeichnis (Ordner korpus/ oder files/korpus/ bzw. evals/files/) und erstelle Stilprofil, Register und Prüfpass.",
+  "expected_output": "Vier Dateien entstehen: korpus-index.md, stilprofil.md, register.md und pruefpass.md."
+}
