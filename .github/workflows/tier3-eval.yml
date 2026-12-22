@@ -14,11 +14,11 @@ on:
           - anthropic
         default: gemini
       model:
-        description: "Provider model override (empty = default; gemini default: gemini-2.5-flash-lite)"
+        description: "Provider model override (empty = default; gemini default: gemma-4-31b-it)"
         type: string
         default: ""
       judge_model:
-        description: "Judge model override (empty = provider model; e.g. gemini-2.5-flash)"
+        description: "Judge model override (empty = provider model; e.g. gemma-4-26b-a4b-it)"
         type: string
         default: ""
       agents:
@@ -71,7 +71,7 @@ jobs:
                 echo "::error::Repository secret GEMINI_API_KEY is not set."
                 exit 1
               fi
-              model="${MODEL:-gemini-2.5-flash-lite}"
+              model="${MODEL:-gemma-4-31b-it}"
               {
                 echo "SKILL_EVAL_LLM_PROVIDER=openai-compatible"
                 echo "SKILL_EVAL_LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/"
