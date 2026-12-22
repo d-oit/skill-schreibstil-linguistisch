@@ -14,7 +14,7 @@ on:
           - anthropic
         default: gemini
       model:
-        description: "Provider model override (empty = default; gemini default: gemma-4-31b-it)"
+        description: "Provider model override (empty = default; gemini default: gemma-4-26b-a4b-it)"
         type: string
         default: ""
       judge_model:
@@ -40,7 +40,7 @@ concurrency:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -71,7 +71,7 @@ jobs:
                 echo "::error::Repository secret GEMINI_API_KEY is not set."
                 exit 1
               fi
-              model="${MODEL:-gemma-4-31b-it}"
+              model="${MODEL:-gemma-4-26b-a4b-it}"
               {
                 echo "SKILL_EVAL_LLM_PROVIDER=openai-compatible"
                 echo "SKILL_EVAL_LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -153,8 +153,8 @@ jobs:
             --env-mode docker
             --results-dir evals/results
             --progress plain
-            --n-concurrent 1
-            --timeout-multiplier 2
+            --n-concurrent 2
+            --timeout-multiplier 4
             --evaluated-source-repository "$GITHUB_REPOSITORY"
             --evaluated-source-revision "$GITHUB_SHA"
           )
