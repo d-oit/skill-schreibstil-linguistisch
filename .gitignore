@@ -8,3 +8,9 @@ register.md
 pruefpass.md
 .workspace/
 reports/
+
+# Grader fixture artifacts are tracked on purpose
+!evals/tests/fixtures/**/korpus-index.md
+!evals/tests/fixtures/**/stilprofil.md
+!evals/tests/fixtures/**/register.md
+!evals/tests/fixtures/**/pruefpass.md
