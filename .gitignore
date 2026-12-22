@@ -14,3 +14,4 @@ reports/
 !evals/tests/fixtures/**/stilprofil.md
 !evals/tests/fixtures/**/register.md
 !evals/tests/fixtures/**/pruefpass.md
+evals/results/
