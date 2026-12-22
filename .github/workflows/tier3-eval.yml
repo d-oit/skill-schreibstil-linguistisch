@@ -153,6 +153,8 @@ jobs:
             --env-mode docker
             --results-dir evals/results
             --progress plain
+            --n-concurrent 1
+            --timeout-multiplier 2
             --evaluated-source-repository "$GITHUB_REPOSITORY"
             --evaluated-source-revision "$GITHUB_SHA"
           )
