@@ -54,6 +54,8 @@ python3 evals/grader.py  # braucht HARBOR_ATIF_PATH / HARBOR_ENTRY_JSON (Tier-3)
 python3 -m unittest discover -s evals/tests -v  # Abnahmetests des Graders (ohne Sandbox)
 ```
 
+Volle Tier-3-Evaluierung in GitHub Actions: Actions → „Tier-3 Evaluation“ → „Run workflow“. Standard-Provider ist `gemini` und braucht das Repository-Secret `GEMINI_API_KEY`; Modell und Judge-Modell sind als Eingaben überschreibbar. Ergebnisse liegen als Artifact `tier3-results-*` vor.
+
 Bewusste Abweichungen von Validator-Empfehlungen (dokumentiert, kein Fehler):
 
 - `README.md`/`CHANGELOG.md`/`LICENSE` bleiben im Repo-Root (GitHub-Best-Practice), obwohl `SKILL.md` damit nicht das einzige Root-Dokument ist.

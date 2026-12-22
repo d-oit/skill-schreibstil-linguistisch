@@ -4,24 +4,25 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: "LLM provider (openrouter = free OpenRouter key + OpenCode agent)"
+        description: "LLM provider (gemini = free Gemini API key + OpenCode agent)"
         type: choice
         options:
+          - gemini
           - openrouter
           - nv_build
           - openai
           - anthropic
-        default: openrouter
+        default: gemini
       model:
-        description: "Provider model override (empty = default; openrouter default: z-ai/glm-5.3:free)"
+        description: "Provider model override (empty = default; gemini default: gemini-3.5-flash-lite)"
         type: string
         default: ""
       judge_model:
-        description: "Judge model override (empty = provider model)"
+        description: "Judge model override (empty = provider model; e.g. gemini-3.8-flash)"
         type: string
         default: ""
       agents:
-        description: "Agents, comma-separated (empty = provider default; openrouter: opencode)"
+        description: "Agents, comma-separated (empty = provider default; gemini/openrouter: opencode)"
         type: string
         default: ""
       skip_baseline:
@@ -57,6 +58,7 @@ jobs:
           PROVIDER: ${{ inputs.provider }}
           MODEL: ${{ inputs.model }}
           AGENTS: ${{ inputs.agents }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -64,6 +66,23 @@ jobs:
         run: |
           set -euo pipefail
           case "$PROVIDER" in
+            gemini)
+              if [ -z "$GEMINI_API_KEY" ]; then
+                echo "::error::Repository secret GEMINI_API_KEY is not set."
+                exit 1
+              fi
+              model="${MODEL:-gemini-3.5-flash-lite}"
+              {
+                echo "SKILL_EVAL_LLM_PROVIDER=openai-compatible"
+                echo "SKILL_EVAL_LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/"
+                echo "OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/"
+                echo "SKILL_EVAL_LLM_API_KEY=$GEMINI_API_KEY"
+                echo "OPENAI_API_KEY=$GEMINI_API_KEY"
+                echo "SKILL_EVAL_LLM_MODEL=$model"
+                echo "EVAL_MODEL=openai/$model"
+                echo "EVAL_AGENTS=${AGENTS:-opencode}"
+              } >> "$GITHUB_ENV"
+              ;;
             openrouter)
               if [ -z "$OPENROUTER_API_KEY" ]; then
                 echo "::error::Repository secret OPENROUTER_API_KEY is not set."
