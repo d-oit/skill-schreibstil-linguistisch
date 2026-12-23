@@ -2,6 +2,21 @@
 
 Alle nennenswerten Änderungen nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [1.4.0] - 2026-12-23
+
+### Added
+
+- Custom Grader isoliert die Eingaben: Fall 2/3 prüfen nur die finale Antwort, Fall 1 nur die Artefakte (`korpus-index.md`, `stilprofil.md`, `register.md`, `pruefpass.md`) samt Metadaten.
+- Metadata-Validierung im Grader: fehlende, fehlerhafte oder unbekannte Metadaten ergeben einen Verifier-Fehler ohne positiven Reward.
+- Tier-3-Eval-Workflow (`.github/workflows/tier3-eval.yml`) mit manuellem Dispatch, Gemini-Provider und Docker-Ausführung.
+- Lokaler Proxy `.github/scripts/gemini_thought_signature_proxy.py`: ergänzt fehlende `thought_signature` für Gemini über die OpenAI-kompatible Schnittstelle und unterstützt Streaming.
+- Unit-Tests für Grader (`evals/tests/test_grader.py`) und Proxy (`evals/tests/test_gemini_proxy.py`).
+
+### Changed
+
+- Default-Modell für Gemini-Evals ist `gemini-3.5-flash-lite` (`gemini-helium` erlaubt im Free-Tier nur 20 Requests pro Tag und Modell).
+- README: Eval-Abschnitt um Proxy, Docker-Bridge-URL und Modellhinweis erweitert.
+
 ## [1.1.0] - 2026-11-29
 
 ### Fixed

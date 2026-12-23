@@ -4,7 +4,7 @@ Linguistische Schreibstil-Analyse für AI-Agents: aus eigenem Korpus ein belegte
 
 > Frontmatter-getriggert — lade diesen Skill bei „analysiere meinen Schreibstil", „Stilprofil", „in meinem Stil". `Use when 'analysiere meinen Schreibstil', 'Stilprofil', 'in meinem Stil'.`
 
-**Version 1.3.1** · Validiert: `asm eval` **93/100 PASS** · `skillevaluator` Tier-1 **10/11** (Security nur `incomplete`, fehlendes Extra — kein Inhaltsfehler).
+**Version 1.4.0** · Validiert: `asm eval` **93/100 PASS** · `skillevaluator` Tier-1 **10/11** (Security nur `incomplete`, fehlendes Extra — kein Inhaltsfehler).
 
 ## Was der Skill tut
 
@@ -54,7 +54,7 @@ python3 evals/grader.py  # braucht HARBOR_ATIF_PATH / HARBOR_ENTRY_JSON (Tier-3)
 python3 -m unittest discover -s evals/tests -v  # Abnahmetests des Graders (ohne Sandbox)
 ```
 
-Volle Tier-3-Evaluierung in GitHub Actions: Actions → „Tier-3 Evaluation“ → „Run workflow“. Standard-Provider ist `gemini` und braucht den Key `GEMINI_API_KEY` (als Secret empfohlen; der Workflow liest auch eine gleichnamige Variable). Standardmodell ist `gemini-3.5-flash-lite` (offizielle Gemini-Doku; sein Free-Tier-Tageskontingent reicht für einen vollen Lauf mit 6 Versuchen, geprüft mit Lauf 51389985292). `gemini-helium` ist laut Doku das neueste empfohlene Allround-Modell, erlaubt im Free Tier aber nur 20 Anfragen pro Tag (HTTP 429 ab Anfrage 21); es ist über die Eingabe `model` wählbar, sobald genug Kontingent oder Billing vorhanden ist. Judge-Modell und Modell sind als Eingaben überschreibbar. Ergebnisse liegen als Artifact `tier3-results-*` vor.
+Volle Tier-3-Evaluierung in GitHub Actions: Actions → „Tier-3 Evaluation“ → „Run workflow“. Standard-Provider ist `gemini` und braucht den Key `GEMINI_API_KEY` als Repository-Secret. Standardmodell ist `gemini-3.5-flash-lite` (offizielle Gemini-Doku; sein Free-Tier-Tageskontingent reicht für einen vollen Lauf mit 6 Versuchen, zuletzt bestätigt mit Lauf 51397243641 von `main`). `gemini-helium` ist laut Doku das neueste empfohlene Allround-Modell, erlaubt im Free Tier aber nur 20 Anfragen pro Tag (HTTP 429 ab Anfrage 21); es ist über die Eingabe `model` wählbar, sobald genug Kontingent oder Billing vorhanden ist. Judge-Modell und Modell sind als Eingaben überschreibbar. Ergebnisse liegen als Artifact `tier3-results-*` vor.
 
 Gemini 3 und neuer verlangen eine Thought Signature an jedem Tool-Call der Assistant-Historie. OpenCode verliert diese Signatur über seine OpenAI-kompatible Schnittstelle. Der Workflow startet deshalb `.github/scripts/gemini_thought_signature_proxy.py` auf dem Runner (Port 8787, `0.0.0.0`) und leitet Agent und Judge über `http://172.17.0.1:8787/v1beta/openai/` (Docker-Bridge-Adresse des Runners). Der Proxy ergänzt fehlende Signaturen mit dem laut Google-Doku gültigen Dummy `skip_thought_signature_validator`; echte Signaturen bleiben erhalten. Ein Schritt prüft vor dem Lauf, ob ein Container den Proxy erreicht.
 
