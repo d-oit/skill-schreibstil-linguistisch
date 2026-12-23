@@ -56,6 +56,8 @@ python3 -m unittest discover -s evals/tests -v  # Abnahmetests des Graders (ohne
 
 Volle Tier-3-Evaluierung in GitHub Actions: Actions → „Tier-3 Evaluation“ → „Run workflow“. Standard-Provider ist `gemini` und braucht den Key `GEMINI_API_KEY` (als Secret empfohlen; der Workflow liest auch eine gleichnamige Variable). Standardmodell ist `gemini-helium` (laut offizieller Gemini-Doku das aktuelle Allround-Modell mit Free Tier); Modell und Judge-Modell sind als Eingaben überschreibbar. Ergebnisse liegen als Artifact `tier3-results-*` vor.
 
+Gemini 3 und neuer verlangen eine Thought Signature an jedem Tool-Call der Assistant-Historie. OpenCode verliert diese Signatur über seine OpenAI-kompatible Schnittstelle. Der Workflow startet deshalb `.github/scripts/gemini_thought_signature_proxy.py` auf dem Runner (Port 8787, `0.0.0.0`) und leitet Agent und Judge über `http://172.17.0.1:8787/v1beta/openai/` (Docker-Bridge-Adresse des Runners). Der Proxy ergänzt fehlende Signaturen mit dem laut Google-Doku gültigen Dummy `skip_thought_signature_validator`; echte Signaturen bleiben erhalten. Ein Schritt prüft vor dem Lauf, ob ein Container den Proxy erreicht.
+
 Bewusste Abweichungen von Validator-Empfehlungen (dokumentiert, kein Fehler):
 
 - `README.md`/`CHANGELOG.md`/`LICENSE` bleiben im Repo-Root (GitHub-Best-Practice), obwohl `SKILL.md` damit nicht das einzige Root-Dokument ist.

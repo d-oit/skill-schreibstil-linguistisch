@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: "LLM provider (gemini = free Gemini API key + OpenCode agent)"
+        description: "LLM provider (gemini = free Gemini API key + OpenCode agent + local thought-signature proxy)"
         type: choice
         options:
           - gemini
@@ -53,6 +53,37 @@ jobs:
       - name: Run grader unit tests
         run: python3 -m unittest discover -s evals/tests -v
 
+      - name: Start Gemini thought-signature proxy
+        if: inputs.provider == 'gemini'
+        env:
+          GEMINI_PROXY_HOST: 0.0.0.0
+          GEMINI_PROXY_PORT: "8787"
+        run: |
+          set -euo pipefail
+          nohup python3 .github/scripts/gemini_thought_signature_proxy.py > "$RUNNER_TEMP/gemini-proxy.log" 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8787/healthz >/dev/null; then
+              echo "Gemini proxy is ready on 0.0.0.0:8787"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::Gemini proxy did not start"
+          cat "$RUNNER_TEMP/gemini-proxy.log"
+          exit 1
+
+      - name: Check Gemini proxy from Docker
+        if: inputs.provider == 'gemini'
+        run: |
+          set -euo pipefail
+          docker network create gemini-proxy-check >/dev/null
+          if docker run --rm --network gemini-proxy-check busybox wget -qO- http://172.17.0.1:8787/healthz; then
+            echo "Docker containers can reach the Gemini proxy at 172.17.0.1:8787"
+          else
+            echo "::error::Docker containers cannot reach the Gemini proxy at 172.17.0.1:8787"
+            exit 1
+          fi
+
       - name: Configure provider
         env:
           PROVIDER: ${{ inputs.provider }}
@@ -72,10 +103,14 @@ jobs:
                 exit 1
               fi
               model="${MODEL:-gemini-helium}"
+              # OpenCode drops Gemini thought signatures, so agent and judge talk
+              # to the local proxy. Task containers reach the runner host proxy
+              # through the Docker bridge address.
+              proxy_url="http://172.17.0.1:8787/v1beta/openai/"
               {
                 echo "SKILL_EVAL_LLM_PROVIDER=openai-compatible"
-                echo "SKILL_EVAL_LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/"
-                echo "OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/"
+                echo "SKILL_EVAL_LLM_BASE_URL=$proxy_url"
+                echo "OPENAI_BASE_URL=$proxy_url"
                 echo "SKILL_EVAL_LLM_API_KEY=$GEMINI_API_KEY"
                 echo "OPENAI_API_KEY=$GEMINI_API_KEY"
                 echo "SKILL_EVAL_LLM_MODEL=$model"
@@ -177,3 +212,7 @@ jobs:
           path: evals/results/
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Show Gemini proxy log
+        if: always() && inputs.provider == 'gemini'
+        run: tail -n 100 "$RUNNER_TEMP/gemini-proxy.log" 2>/dev/null || true
