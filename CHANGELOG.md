@@ -2,6 +2,20 @@
 
 Alle nennenswerten Änderungen nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [1.5.0] - 2026-12-24
+
+### Added
+
+- Proxy-HTTP-Tests mit Stub-Upstream: `/healthz`, Durchreichen von 429/503 samt Body und `Retry-After`, SSE-Streaming, Signatur-Patching vor dem Weiterleiten, kein API-Key in Logs.
+- Workflow-Tests (`evals/tests/test_workflow_config.py`): Default-Modell `gemini-3.5-flash-lite`, Proxy-Verdrahtung, Abbruch bei nicht free-tier-fähigen Modellen.
+- Workflow bricht bei `model=gemini-helium` oder `model=gemini-3.8-flash` sofort mit Fehlermeldung ab.
+
+### Changed
+
+- Gemini-Evals sind auf das Free Tier beschränkt dokumentiert; Billing-Hinweis entfernt.
+- `SKILL.md` Analysemodus: Korpusdateien über gängige Pfadpräfixe wie `korpus/`, `files/korpus/` oder `input/files/korpus/` suchen.
+- `SKILL.md` Profil aktualisieren: ein einzelner neuer abgenommener Text mit einmaligem Vorkommen wird ausdrücklich als unsichere Beobachtung eingeordnet.
+
 ## [1.4.0] - 2026-12-23
 
 ### Added
