@@ -107,6 +107,12 @@ jobs:
               # and gemini-3.8-flash (~9 requests) run out of free-tier quota
               # mid-run, so they are not used here.
               model="${MODEL:-gemini-3.5-flash-lite}"
+              case "$model" in
+                gemini-helium|gemini-3.8-flash)
+                  echo "::error::Model $model hits the free-tier rate limit mid-run. Leave the model input empty to use gemini-3.5-flash-lite."
+                  exit 1
+                  ;;
+              esac
               # OpenCode drops Gemini thought signatures, so agent and judge talk
               # to the local proxy. Task containers reach the runner host proxy
               # through the Docker bridge address.
