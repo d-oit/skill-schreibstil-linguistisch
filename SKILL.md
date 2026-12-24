@@ -53,14 +53,15 @@ Vor jeder neuen Korpusanalyse in dieser Reihenfolge vollständig lesen:
 
 Danach folgendermaßen arbeiten:
 
-1. Herkunft, Textsorte, Adressat, Zweck, Datum und Freigabestatus jedes Textes erfassen.
-2. Sicher manuelle bzw. ausdrücklich redigierte oder abgenommene Texte von möglicherweise KI-gestützten Texten und Fremdmaterial trennen.
-3. Zitate, Prompts, Briefings, Tabellen, Metadaten, automatisch eingefügte Rahmen und andere Fremdpassagen vor der Stilanalyse entfernen.
-4. Texte nach Kommunikationssituation und Register getrennt analysieren. Einen Mittelwert über ungleiche Textsorten vermeiden.
-5. Die linguistischen Ebenen aus `references/analyse-methodik.md` von der Wortbildung bis zur Informationsstruktur untersuchen.
-6. Quantitative Marker nur zusammen mit Originalbelegen und ihrer pragmatischen Funktion bewerten. Belege immer als kurze wörtliche Zitate mit Auslassungspunkten (…) wiedergeben, niemals paraphrasieren.
-7. Jede Regel mit Funktion, mehreren Belegen, Geltungsgrenze, Dosierung und Gegenbeispielen dokumentieren.
-8. Ein Positivprofil und einen ergänzenden Prüfpass erzeugen. Eine Verbotsliste darf niemals das Positivprofil ersetzen.
+1. Korpusdateien flexibel über gängige Pfadpräfixe wie `korpus/`, `files/korpus/` oder `input/files/korpus/` suchen, nicht nur unter einem festen Pfad.
+2. Herkunft, Textsorte, Adressat, Zweck, Datum und Freigabestatus jedes Textes erfassen.
+3. Sicher manuelle bzw. ausdrücklich redigierte oder abgenommene Texte von möglicherweise KI-gestützten Texten und Fremdmaterial trennen.
+4. Zitate, Prompts, Briefings, Tabellen, Metadaten, automatisch eingefügte Rahmen und andere Fremdpassagen vor der Stilanalyse entfernen.
+5. Texte nach Kommunikationssituation und Register getrennt analysieren. Einen Mittelwert über ungleiche Textsorten vermeiden.
+6. Die linguistischen Ebenen aus `references/analyse-methodik.md` von der Wortbildung bis zur Informationsstruktur untersuchen.
+7. Quantitative Marker nur zusammen mit Originalbelegen und ihrer pragmatischen Funktion bewerten. Belege immer als kurze wörtliche Zitate mit Auslassungspunkten (…) wiedergeben, niemals paraphrasieren.
+8. Jede Regel mit Funktion, mehreren Belegen, Geltungsgrenze, Dosierung und Gegenbeispielen dokumentieren.
+9. Ein Positivprofil und einen ergänzenden Prüfpass erzeugen. Eine Verbotsliste darf niemals das Positivprofil ersetzen.
 
 Als Ergebnis im Projektordner anlegen oder aktualisieren:
 
@@ -86,7 +87,7 @@ Bei Schreib- und Überarbeitungsaufträgen ausschließlich den fertigen Text aus
 
 ### Profil aktualisieren
 
-Neue harte Regeln nur übernehmen, wenn sie durch mehrere sicher manuelle oder ausdrücklich redigierte bzw. abgenommene Texte belegt sind. Eine einzelne Korrektur kann zunächst als Beobachtung dokumentiert werden. Erst wiederholte, funktional vergleichbare Korrekturen begründen eine allgemeine oder registerspezifische Regel.
+Neue harte Regeln nur übernehmen, wenn sie durch mehrere sicher manuelle oder ausdrücklich redigierte bzw. abgenommene Texte belegt sind. Ein einzelner neuer abgenommener Text, der eine Konstruktion nur einmal enthält, wird ausdrücklich als unsichere Beobachtung eingeordnet und nicht als harte Regel. Die Antwort sagt dies klar und schlägt vor, die Beobachtung im Abschnitt „Unsichere Beobachtungen“ des Profils zu führen. Erst wiederholte, funktional vergleichbare Korrekturen begründen eine allgemeine oder registerspezifische Regel.
 
 Möglicherweise KI-gestützte oder in der Entstehung unklare Texte dürfen vorhandene Regeln bestätigen, aber keine neue harte Regel allein begründen. Flüchtigkeitsfehler werden dokumentiert und niemals reproduziert.
 
