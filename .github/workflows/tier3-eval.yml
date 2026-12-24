@@ -14,7 +14,7 @@ on:
           - anthropic
         default: gemini
       model:
-        description: "Provider model override (empty = default; gemini default: gemini-3.5-flash-lite; gemini-helium is latest but free tier allows only 20 requests/day)"
+        description: "Provider model override (empty = default; gemini default: gemini-3.5-flash-lite, free tier only)"
         type: string
         default: ""
       judge_model:
@@ -102,10 +102,10 @@ jobs:
                 echo "::error::Repository secret GEMINI_API_KEY is not set."
                 exit 1
               fi
-              # gemini-3.5-flash-lite has a free-tier daily quota that covers a full
-              # 6-attempt run. gemini-helium (latest per docs) allows only 20
-              # requests/day on the free tier; select it via the model input when
-              # billing is enabled.
+              # gemini-3.5-flash-lite is the free-tier model: its daily quota
+              # covers a full 6-attempt run. gemini-helium (20 requests/day)
+              # and gemini-3.8-flash (~9 requests) run out of free-tier quota
+              # mid-run, so they are not used here.
               model="${MODEL:-gemini-3.5-flash-lite}"
               # OpenCode drops Gemini thought signatures, so agent and judge talk
               # to the local proxy. Task containers reach the runner host proxy
