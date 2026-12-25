@@ -9,6 +9,9 @@ pruefpass.md
 .workspace/
 reports/
 
+# Reference files are tracked on purpose
+!references/pruefpass.md
+
 # Grader fixture artifacts are tracked on purpose
 !evals/tests/fixtures/**/korpus-index.md
 !evals/tests/fixtures/**/stilprofil.md

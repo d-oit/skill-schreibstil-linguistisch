@@ -4,7 +4,7 @@ Linguistische Schreibstil-Analyse für AI-Agents: aus eigenem Korpus ein belegte
 
 > Frontmatter-getriggert — lade diesen Skill bei „analysiere meinen Schreibstil", „Stilprofil", „in meinem Stil". `Use when 'analysiere meinen Schreibstil', 'Stilprofil', 'in meinem Stil'.`
 
-**Version 1.5.0** · Validiert: `asm eval` **93/100 PASS** · `skillevaluator` Tier-1 **10/11** (Security nur `incomplete`, fehlendes Extra — kein Inhaltsfehler).
+**Version 1.5.1** · Validiert: `asm eval` **93/100 PASS** · `skillevaluator` Tier-1 **10/11** (Security nur `incomplete`, fehlendes Extra — kein Inhaltsfehler).
 
 ## Was der Skill tut
 
@@ -28,7 +28,7 @@ Keine API-Schlüssel, keine externen Dienste nötig. Funktioniert u. a. mit der 
 
 ```
 SKILL.md                  Hauptanleitung (Analyse-, Schreib-, Update-Modus)
-references/               Progressive Disclosure: Korpus-Vorbereitung, Analyse-Methodik, Stilprofil-/Register-Vorlagen, Prüfpass
+references/               Progressive Disclosure: Korpus-Vorbereitung, Analyse-Methodik, Stilprofil-/Register-Vorlagen, Prüfpass-Methodik
 agents/openai.yaml        Agent-Anbindung (Display-Name, Default-Prompt)
 evals/evals.json          3 wiederholbare Testfälle (Analyse, Schreiben, Update)
 evals/grader.py           Custom Grader (stdlib only, ATIF + Markdown-Artefakte)

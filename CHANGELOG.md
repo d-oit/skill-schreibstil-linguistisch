@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen nach [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [1.5.1] - 2026-12-25
+
+### Fixed
+
+- Fehlende Referenz `references/pruefpass.md` ergänzt: Methodik für Profilprüfung mit korpusfremden Mustern (Vorwärts-/Blindtest), die in `SKILL.md` referenziert wurde, aber nicht existierte.
+
 ## [1.5.0] - 2026-12-24
 
 ### Added
